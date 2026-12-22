@@ -27,34 +27,7 @@ elec_ind = int(sys.argv[2])
 
 model_template = sys.argv[3]
 
-kernal = sys.argv[4]
-params = sys.argv[5]
-apply_motif = ast.literal_eval(sys.argv[6])
-
-# Remove curly braces and split by comma
-content = params.strip('{}')
-pairs = content.split(',')
-
-kernal_parms = {}
-for pair in pairs:
-    key, value = pair.split(':')
-    # Clean up any whitespace
-    key = key.strip()
-    value = value.strip()
-    
-    # Try to convert to int/float if possible
-    try:
-        if '.' in value:
-            value = float(value)
-        else:
-            value = int(value)
-    except ValueError:
-        # Keep as string if not a number
-        pass
-    
-    kernal_parms[key] = value
-
-print(kernal_parms)  # Output: {'rbf_width': 1, 'kernel': 'rbf', 'C': 10}
+rbf_width = int(sys.argv[4])
 
 # mo_mo_fname = os.path.join(config['modeldir'], model_template + '_' + radius, file_name + '.mo')
 mo_mo_fname = os.path.join(config['modeldir'], file_name + '.mo')
@@ -63,7 +36,7 @@ mo_mo = se.load(mo_mo_fname)
 # ave_dir = os.path.join(config['avedir'], model_template+ '_' + radius)
 ave_dir = os.path.join(config['avedir'])
 
-ave ='ave_mat_' + freq +"_" +kernal+'.mo'
+ave ='ave_mat_' + freq + '.mo'
 mo = se.load(os.path.join(ave_dir, ave))
 
 R = mo.get_locs().values
@@ -130,36 +103,7 @@ else:
 
 if not os.path.exists(recon_outfile_within):
 
-    if apply_motif:
-        base_dir = "/mnt/beegfs/projects/brAIn_lab/datasets/eeg/Berezutskaya_data"
-        corr_holder = "/mnt/beegfs/projects/brAIn_lab/datasets/eeg/Berezutskaya_data/fmri_corr_holder"
-        motif_matrix_paths = []
-        sub = file_name.split("_")[0]
-        task= file_name.split("_")[1]+"_"+file_name.split("_")[2]
-        file_dir = base_dir+"/"+ sub + f'/ses-mri3t/func/{sub}_ses-mri3t_{task}_bold.nii.gz'
-        if sub == "sub-09" and task == "task-film_run-2":
-            file_dir = base_dir+"/"+ sub + f'/ses-mri3t/func/{sub}_ses-mri3t_task-film_run-1_bold.nii.gz'  
-        if Path(file_dir).is_file():
-            if kernal == "stationary":
-                Model = se.Model(bo, kernal=kernal,rbf_width=float(kernal_parms["rbf_width"]))
-            elif kernal == "density":
-                Model = se.Model(bo, kernal=kernal,density_parms=kernal_parms)
-            correlation_matrix = _get_fmri_corr_matrix(Model.get_locs().to_numpy(),file_dir)
-            motif_matrix_paths.append(correlation_matrix)
-            if kernal == "stationary":
-                Model = se.Model(bo, locs=R_K_subj, kernal=kernal,rbf_width=float(kernal_parms["rbf_width"]),apply_motif=apply_motif,motif_matrix_paths=motif_matrix_paths)
-            elif kernal == "density":
-                Model = se.Model(bo, locs=R_K_subj, kernal=kernal,density_parms=kernal_parms,apply_motif=apply_motif,motif_matrix_paths=motif_matrix_paths)
-        else:
-            if kernal == "stationary":
-                Model = se.Model(bo, locs=R_K_subj, kernal=kernal,rbf_width=float(kernal_parms["rbf_width"]))
-            elif kernal == "density":
-                Model = se.Model(bo, locs=R_K_subj, kernal=kernal,density_parms=kernal_parms)
-    else:
-        if kernal == "stationary":
-            Model = se.Model(bo, locs=R_K_subj, kernal=kernal,rbf_width=float(kernal_parms["rbf_width"]))
-        elif kernal == "density":
-            Model = se.Model(bo, locs=R_K_subj, kernal=kernal,density_parms=kernal_parms)
+    Model = se.Model(bo, locs=R_K_subj,rbf_width=rbf_width)
 
     m_locs = Model.get_locs().values
     known_inds, unknown_inds, e_ind = known_unknown(m_locs, R_K_removed, m_locs, elec_ind)

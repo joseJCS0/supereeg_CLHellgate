@@ -31,7 +31,7 @@ def electrode_search(fname, threshold=10):
         og_fname = fname 
     kurt_vals = se.load(og_fname, field='kurtosis')
     thresh_bool = kurt_vals > threshold
-    return sum(~thresh_bool)
+    return sum(np.logical_not(thresh_bool))
 
 
 # each job command should be formatted as a string
@@ -62,14 +62,12 @@ print('num of remaining jobs: ' + str(len(file_nums)))
 # options for model: 'pyFR_union', 'example_model', 'gray'
 model = str('pyFR_union')
 
-kernal = sys.argv[1]
-kernal_parms = sys.argv[2]
-apply_motif = sys.argv[3]
+rbf_width = sys.argv[1]
 
-job_commands = list(map(lambda x: x[0]+ " " +str(x[1][0])+ " " +str(x[1][1])+ " " +model + " " +kernal+" "+kernal_parms+" "+apply_motif, zip([job_script]* len(file_nums), file_nums)))
+job_commands = list(map(lambda x: x[0]+ " " +str(x[1][0])+ " " +str(x[1][1])+ " " +model + " " +str(rbf_width), zip([job_script]* len(file_nums), file_nums)))
 
 # job_names should specify the file name of each script (as a list, of the same length as job_commands)
-job_names = list(map(lambda x: os.path.splitext(os.path.basename(x[0]))[0]+"_"+str(x[1])+"_" + model+ "_" + kernal + '.sh', file_nums))
+job_names = list(map(lambda x: os.path.splitext(os.path.basename(x[0]))[0]+"_"+str(x[1])+"_" + model+ '.sh', file_nums))
 
 
 

@@ -31,9 +31,9 @@ def electrode_search(fname, threshold=10):
     kurt_vals = se.load(fname, field='kurtosis')
     thresh_bool = kurt_vals > threshold
     locs = se.load(fname, field='locs')
-    if sum(~thresh_bool) > 1:
+    if sum(np.logical_not(thresh_bool)) > 1:
         locs = pd.DataFrame(locs, columns=['x', 'y', 'z'])
-        return locs[~thresh_bool]
+        return locs[np.logical_not(thresh_bool)]
 
 union_locs = []
 model_data = []

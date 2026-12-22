@@ -17,14 +17,12 @@ if socket.gethostname() == main_config['local_computer']:
     config['workingdir'] = main_config["main"]+'/full_mats'
     config['startdir'] = main_config["main"]  # directory to start the job in
     config['template'] = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'run_job_local.sh')
-    config['motif_matrix'] = '/home/josecs/Desktop/supereeg_env' #CHANGE TO CORRECT PATH
 else:
     config["pyFR_locs"] = main_config["main"]+'/pyFR_locs'
     config['datadir'] = main_config["main"]+'/bo'
     config['workingdir'] = main_config["main"]+'/full_mats'
     config['startdir'] = main_config["main"]
     config['template'] = os.path.join(os.path.dirname(os.path.realpath(__file__)), 'run_job.sh')
-    config['motif_matrix'] = '/mnt/beegfs/projects/brAIn_lab/datasets/eeg/Berezutskaya_data/fmri_corr'
 
 # job creation options
 config['scriptdir'] = os.path.join(config['workingdir'], 'scripts')

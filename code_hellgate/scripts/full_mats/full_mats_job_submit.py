@@ -14,9 +14,7 @@ import sys
 from main_config import main_config
 
 # ====== MODIFY ONLY THE CODE BETWEEN THESE LINES ======
-kernal = sys.argv[1]
-kernal_parms = sys.argv[2]
-apply_motif = sys.argv[3]
+rbf_width = sys.argv[1]
 
 try:
     os.stat(config['resultsdir'])
@@ -42,7 +40,7 @@ files = [os.path.join(config['datadir'], x) for x in completed-fcompleted]
 
 
 
-job_commands = list(map(lambda x: x[0] + ' ' + str(x[1]) + " " + kernal + " " + kernal_parms + " " + apply_motif, zip([job_script]*len(files), files)))
+job_commands = list(map(lambda x: x[0] + ' ' + str(x[1]) + " " + str(rbf_width), zip([job_script]*len(files), files)))
 
 # job_names should specify the file name of each script (as a list, of the same length as job_commands)
 

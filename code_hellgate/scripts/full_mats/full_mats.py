@@ -11,33 +11,7 @@ import ast
 from pathlib import Path
 
 fname_var = sys.argv[1]
-kernal = sys.argv[2]
-params = sys.argv[3]
-apply_motif = ast.literal_eval(sys.argv[4])
-
-# Remove curly braces and split by comma
-content = params.strip('{}')
-pairs = content.split(',')
-
-kernal_parms = {}
-for pair in pairs:
-    key, value = pair.split(':')
-    # Clean up any whitespace
-    key = key.strip()
-    value = value.strip()
-    
-    # Try to convert to int/float if possible
-    try:
-        value = float(value)
-    except ValueError:
-        # Keep as string if not a number
-        pass
-    
-    kernal_parms[key] = value
-
-print(kernal_parms)  # Output: {'rbf_width': 1, 'kernel': 'rbf', 'C': 10}
-
-
+rbf_width = int(sys.argv[2])
 
 fname = fname_var
 results_dir = config['resultsdir']
@@ -58,7 +32,7 @@ def electrode_search(fname, threshold=10):
     except:
         kurt_vals = se.load(fname_var, field='kurtosis')
     thresh_bool = kurt_vals > threshold
-    return sum(~thresh_bool)
+    return sum(np.logical_not(thresh_bool))
 
 try:
     locs_file = os.path.join(config['locsdir'], freq + '_locs.npz')
@@ -109,38 +83,7 @@ if elec_count > 1:
     # turn it back into a vanilla Brain
     bo = se.Brain(bo)
 
-
-    if apply_motif:
-        base_dir = "/mnt/beegfs/projects/brAIn_lab/datasets/eeg/Berezutskaya_data"
-        corr_holder = "/mnt/beegfs/projects/brAIn_lab/datasets/eeg/Berezutskaya_data/fullmats_corr_holder"
-        sub = fname_var.split("/")[-1].split("_")[0]
-        task = fname_var.split("/")[-1].split("_")[1] + "_" + fname_var.split("/")[-1].split("_")[2]
-        matrix_path = [corr_holder+f"/motif_correlation_{task}_{sub}.npy"]
-        file_dir = base_dir+"/"+ sub + f'/ses-mri3t/func/{sub}_ses-mri3t_{task}_bold.nii.gz'
-        if sub == "sub-09" and task == "task-film_run-2":
-            file_dir = base_dir+"/"+ sub + f'/ses-mri3t/func/{sub}_ses-mri3t_task-film_run-1_bold.nii.gz'  
-        if Path(file_dir).is_file():
-            if kernal == "stationary":
-                mo = se.Model(bo, kernal=kernal,rbf_width=float(kernal_parms["rbf_width"]))
-            elif kernal == "density":
-                mo = se.Model(bo, kernal=kernal,density_parms=kernal_parms)
-            correlation_matrix = _get_fmri_corr_matrix(mo.get_locs().to_numpy(),file_dir)
-            np.save(matrix_path[0],correlation_matrix)
-            if kernal == "stationary":
-                mo = se.Model(bo, locs=R, kernal=kernal,rbf_width=float(kernal_parms["rbf_width"]),apply_motif=apply_motif,motif_matrix_paths=matrix_path)
-            elif kernal == "density":
-                mo = se.Model(bo, locs=R, kernal=kernal,density_parms=kernal_parms,apply_motif=apply_motif,motif_matrix_paths=matrix_path)
-        else:
-            print(f"{sub}_{task} has no fmri data reverting back to default no motif model")
-            if kernal == "stationary":
-                mo = se.Model(bo, locs=R, kernal=kernal,rbf_width=float(kernal_parms["rbf_width"]))
-            elif kernal == "density":
-                mo = se.Model(bo, locs=R, kernal=kernal,density_parms=kernal_parms)
-    else:
-        if kernal == "stationary":
-            mo = se.Model(bo, locs=R, kernal=kernal,rbf_width=float(kernal_parms["rbf_width"]))
-        elif kernal == "density":
-            mo = se.Model(bo, locs=R, kernal=kernal,density_parms=kernal_parms)
+    mo = se.Model(bo, locs=R,rbf_width=rbf_width)
 
     # save model
     mo.save(os.path.join(results_dir, fname))
