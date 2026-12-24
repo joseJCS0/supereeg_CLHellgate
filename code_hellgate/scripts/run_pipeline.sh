@@ -5,8 +5,8 @@
 
 #SBATCH --job-name=supereeg_pipeline
 
-#SBATCH --output=/mnt/beegfs/projects/jc158347/supereeg_jcs/scripts/pipeline_log.txt
-#SBATCH --error=/mnt/beegfs/projects/jc158347/supereeg_jcs/scripts/pipeline_error.txt
+#SBATCH --output=/mnt/beegfs/projects/jc158347/supereeg_contextLab/supereeg_JCS/code_hellgate/scripts/pipeline_log.txt
+#SBATCH --error=/mnt/beegfs/projects/jc158347/supereeg_contextLab/supereeg_JCS/code_hellgate/scripts/pipeline_error.txt
 
 #SBATCH --open-mode=append
 
@@ -24,8 +24,8 @@
 
 source /opt/conda/etc/profile.d/conda.sh
 
-conda activate supereeg_env
+conda activate supereeg_contextLab
 
 # set the working directory *of the job* to the specified start directory
 
-python /mnt/beegfs/projects/jc158347/supereeg_jcs/scripts/pipeline_JCS.py
+python /mnt/beegfs/projects/jc158347/supereeg_contextLab/supereeg_JCS/code_hellgate/scripts/pipeline_JCS.py

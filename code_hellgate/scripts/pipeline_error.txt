@@ -1,0 +1,34 @@
+[2026-12-24T05:39:39.932] error: *** JOB 4145431 ON hgcpu3-9 CANCELLED AT 2026-12-24T05:39:39 DUE to SIGNAL Terminated ***
+[2026-12-24T05:48:44.411] error: *** JOB 4145998 ON hgcpu3-9 CANCELLED AT 2026-12-24T05:48:44 DUE to SIGNAL Terminated ***
+[2026-12-24T06:24:04.190] error: *** JOB 4146387 ON hgcpu3-9 CANCELLED AT 2026-12-24T06:24:04 DUE to SIGNAL Terminated ***
+[2026-12-24T06:30:06.454] error: *** JOB 4146716 ON hgcpu3-9 CANCELLED AT 2026-12-24T06:30:06 DUE to SIGNAL Terminated ***
+Traceback (most recent call last):
+  File "/mnt/beegfs/projects/jc158347/supereeg_contextLab/supereeg_JCS/code_hellgate/scripts/pipeline_JCS.py", line 1, in <module>
+    import supereeg as se
+  File "/mnt/beegfs/hellgate/home/jc158347/.conda/envs/supereeg_contextLab/lib/python3.15/site-packages/supereeg/__init__.py", line 4, in <module>
+    from .brain import Brain
+  File "/mnt/beegfs/hellgate/home/jc158347/.conda/envs/supereeg_contextLab/lib/python3.15/site-packages/supereeg/brain.py", line 14, in <module>
+    from ._data_helpers import _kurt_vals, _normalize_Y, _vox_size, _resample_all, _plot_locs_connectome, \
+        _plot_locs_hyp, _std, _gray, _nifti_to_brain, _brain_to_nifti, _brain_to_nifti2, _z_score, \
+        _as_voxel_size, _path_with_default_extension, _session_groups, _locs_from, _timestamp
+  File "/mnt/beegfs/hellgate/home/jc158347/.conda/envs/supereeg_contextLab/lib/python3.15/site-packages/supereeg/_data_helpers.py", line 24, in <module>
+    from ._model_helpers import _r2z, _z2r
+  File "/mnt/beegfs/hellgate/home/jc158347/.conda/envs/supereeg_contextLab/lib/python3.15/site-packages/supereeg/_model_helpers.py", line 1166
+    """
+    ^^^
+IndentationError: expected an indented block after function definition on line 1165
+Traceback (most recent call last):
+  File "/mnt/beegfs/projects/jc158347/supereeg_contextLab/supereeg_JCS/code_hellgate/scripts/pipeline_JCS.py", line 1, in <module>
+    import supereeg as se
+  File "/mnt/beegfs/hellgate/home/jc158347/.conda/envs/supereeg_contextLab/lib/python3.15/site-packages/supereeg/__init__.py", line 4, in <module>
+    from .brain import Brain
+  File "/mnt/beegfs/hellgate/home/jc158347/.conda/envs/supereeg_contextLab/lib/python3.15/site-packages/supereeg/brain.py", line 14, in <module>
+    from ._data_helpers import _kurt_vals, _normalize_Y, _vox_size, _resample_all, _plot_locs_connectome, \
+        _plot_locs_hyp, _std, _gray, _nifti_to_brain, _brain_to_nifti, _brain_to_nifti2, _z_score, \
+        _as_voxel_size, _path_with_default_extension, _session_groups, _locs_from, _timestamp
+  File "/mnt/beegfs/hellgate/home/jc158347/.conda/envs/supereeg_contextLab/lib/python3.15/site-packages/supereeg/_data_helpers.py", line 24, in <module>
+    from ._model_helpers import _r2z, _z2r
+  File "/mnt/beegfs/hellgate/home/jc158347/.conda/envs/supereeg_contextLab/lib/python3.15/site-packages/supereeg/_model_helpers.py", line 1166
+    """
+    ^^^
+IndentationError: expected an indented block after function definition on line 1165

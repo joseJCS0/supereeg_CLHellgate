@@ -1,5 +1,4 @@
 import supereeg as se
-from supereeg.helpers import _get_fmri_corr_matrix
 import numpy as np
 import sys
 import os

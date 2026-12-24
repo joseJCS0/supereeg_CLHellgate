@@ -1,0 +1,20 @@
+Running File_IO: with rbf_value 5
+Done running File_IO with rbf_value 5
+Total run time 0.25717997550964355 sec
+
+Running pyFR: with rbf_value 5
+Done running pyFR: with rbf_value 5
+Total run time 0.25678181648254395 sec
+
+Running Full_Mats:with rbf_value 5
+Done running Full_mats: with rbf_value 5
+Total run time 0.2752389907836914 sec
+
+Running Ave_mats: with rbf_value5
+Done running Ave_mats: with rbf_value 5
+Total run time 0.2601306438446045 sec
+
+Running Recon: with rbf_value 5
+Done running Recon: kernal= with rbf_value5
+Total run time 1237.5961780548096 sec
+

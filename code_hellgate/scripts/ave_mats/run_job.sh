@@ -22,7 +22,7 @@
 
 source /opt/conda/etc/profile.d/conda.sh
 
-conda activate supereeg_env
+conda activate supereeg_contextLab
 
 cd <config['startdir']>
 

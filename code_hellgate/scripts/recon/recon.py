@@ -1,14 +1,11 @@
 
 import supereeg as se
-from supereeg.helpers import _corr_column, get_rows, known_unknown, remove_electrode,_get_fmri_corr_matrix
+from supereeg.helpers import _corr_column, get_rows, known_unknown, remove_electrode
 import numpy as np
 import sys
 import os
 from config import config
 from bandbrain import BandBrain
-import json
-import ast
-from pathlib import Path
 bo_fname = sys.argv[1]
 
 freq = bo_fname.split('_')[-1].split('.bo')[0]

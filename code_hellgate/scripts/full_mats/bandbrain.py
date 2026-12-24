@@ -27,7 +27,7 @@ class BandBrain(Brain):
         if self.filter == 'kurtosis':
             x['kurtosis'] = x['kurtosis'][x['kurtosis'] <= x['kurtosis_threshold']]
 
-        for key in ['n_subs', 'n_elecs', 'n_sessions', 'dur', 'filter_inds','og_filter_inds', 'nifti_shape', 'og_bo']:
+        for key in ['n_subs', 'n_elecs', 'n_sessions', 'dur', 'filter_inds','og_filter_inds', 'nifti_shape', 'og_bo','label']:
             if key in x.keys():
                 x.pop(key)
 
